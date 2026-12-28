@@ -2,6 +2,10 @@
 <html lang="ku" dir="rtl">
 
 <head>
+
+    <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0f172a">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -650,6 +654,11 @@
         // Security: Prevent context menu
         document.addEventListener('contextmenu', e => e.preventDefault());
     </script>
+   <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script> 
 </body>
 
 </html>
