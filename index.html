@@ -2,10 +2,6 @@
 <html lang="ku" dir="rtl">
 
 <head>
-
-    <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0f172a">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -14,7 +10,7 @@
     <title>HAMA NISTA</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f172a">
-    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
 
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700;800&display=swap"
@@ -26,41 +22,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-
-        /* ڕێگری لە هاتنی ناوەڕۆک بۆ دەرەوەی شاشە */
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  background: #0f172a;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-img,
-video,
-iframe,
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-header,
-nav,
-section,
-footer,
-main,
-.container,
-.hero {
-  max-width: 100%;
-}
         :root {
             --primary: #8b5cf6;
             --secondary: #ec4899;
@@ -413,6 +374,114 @@ main,
                 padding: 60px 20px;
             }
         }
+
+        /* ===== چارەسەری پانی و ڕێکخستنی مۆبایل ===== */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            min-width: 0;
+        }
+
+        img,
+        video,
+        iframe,
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .bg-gradient-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            width: 300px;
+            height: 300px;
+        }
+
+        nav {
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            transform: none;
+            width: 92%;
+            max-width: 1100px;
+        }
+
+        nav.scrolled {
+            width: 100%;
+            max-width: 100%;
+            left: 0;
+            right: 0;
+            margin: 0;
+        }
+
+        section {
+            width: 100%;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .hero {
+            width: 100%;
+            padding: 120px 16px 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 9vw, 4.5rem);
+            overflow-wrap: anywhere;
+        }
+
+        .skills-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+        }
+
+        .portfolio-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        }
+
+        .contact-container {
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        }
+
+        footer {
+            width: 100%;
+        }
+
+        /* ===== menu ی مۆبایل ===== */
+        @media (max-width: 768px) {
+            .nav-links.menu-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: calc(100% + 12px);
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.97);
+                border: 1px solid var(--border-glass);
+                border-radius: 20px;
+                padding: 12px;
+                gap: 6px;
+                text-align: center;
+                z-index: 1001;
+            }
+
+            .nav-links.menu-open a {
+                padding: 12px;
+            }
+        }
     </style>
 </head>
 
@@ -633,7 +702,6 @@ main,
     <!-- FOOTER -->
     <footer>
         <p class="text-dim">© 2026 HAMA NISTA. هەموو مافەکان پارێزراوە.</p>
-
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -657,12 +725,15 @@ main,
 
         // Mobile Menu Toggle
         function toggleMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-            if (navLinks.style.display === 'flex') {
-                navLinks.classList.add('flex-col', 'absolute', 'top-20', 'right-0', 'w-full', 'glass', 'p-6', 'gap-4', 'text-center');
-            }
+            document.querySelector('.nav-links').classList.toggle('menu-open');
         }
+
+        // menu دابخە کاتێک لینکێک هەڵدەبژێریت
+        document.querySelectorAll('.nav-links a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                document.querySelector('.nav-links').classList.remove('menu-open');
+            });
+        });
 
         // Active Link on Scroll
         const sections = document.querySelectorAll('section');
@@ -672,7 +743,6 @@ main,
             let current = '';
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
                 if (pageYOffset >= (sectionTop - 200)) {
                     current = section.getAttribute('id');
                 }
@@ -689,11 +759,12 @@ main,
         // Security: Prevent context menu
         document.addEventListener('contextmenu', e => e.preventDefault());
     </script>
-   <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script> 
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
 </body>
 
 </html>
